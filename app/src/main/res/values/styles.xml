@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Base TextAppearance parent (required for dot-notation hierarchy) -->
+    <style name="TextAppearance.FYP" parent="TextAppearance.AppCompat" />
+
+    <!-- Section Header Text -->
+    <style name="TextAppearance.FYP.SectionHeader" parent="TextAppearance.FYP">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Card Title -->
+    <style name="TextAppearance.FYP.CardTitle" parent="TextAppearance.FYP">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Card Subtitle -->
+    <style name="TextAppearance.FYP.CardSubtitle" parent="TextAppearance.FYP">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Profile Name -->
+    <style name="TextAppearance.FYP.ProfileName" parent="TextAppearance.FYP">
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/color_text_on_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Profile Detail -->
+    <style name="TextAppearance.FYP.ProfileDetail" parent="TextAppearance.FYP">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">#CCFFFFFF</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Stat Value -->
+    <style name="TextAppearance.FYP.StatValue" parent="TextAppearance.FYP">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textColor">@color/color_stat_value</item>
+        <item name="android:fontFamily">sans-serif-black</item>
+    </style>
+
+    <!-- Stat Label -->
+    <style name="TextAppearance.FYP.StatLabel" parent="TextAppearance.FYP">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textColor">@color/color_stat_label</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Table Header Text -->
+    <style name="TextAppearance.FYP.TableHeader" parent="TextAppearance.FYP">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_table_header_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:letterSpacing">0.05</item>
+    </style>
+
+    <!-- Table Cell Text -->
+    <style name="TextAppearance.FYP.TableCell" parent="TextAppearance.FYP">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Skill Chip Text -->
+    <style name="TextAppearance.FYP.Chip" parent="TextAppearance.FYP">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_chip_text</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Settings Row Title -->
+    <style name="TextAppearance.FYP.SettingsTitle" parent="TextAppearance.FYP">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/color_text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <!-- Settings Row Subtitle -->
+    <style name="TextAppearance.FYP.SettingsSubtitle" parent="TextAppearance.FYP">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/color_text_secondary</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <!-- Base Widget parent (required for dot-notation hierarchy) -->
+    <style name="Widget.FYP" parent="Widget.AppCompat.Button" />
+
+    <!-- Base Widget.FYP.Button parent -->
+    <style name="Widget.FYP.Button" parent="Widget.FYP" />
+
+    <!-- Primary Button -->
+    <style name="Widget.FYP.Button.Primary" parent="Widget.FYP.Button">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">@color/color_text_on_primary</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+</resources>

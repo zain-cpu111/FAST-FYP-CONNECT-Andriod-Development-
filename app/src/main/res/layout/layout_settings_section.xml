@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L4: RelativeLayout for Settings Rows -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="4dp">
+
+    <!-- Row 1: Push Notifications -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <!-- Icon -->
+        <ImageView
+            android:id="@+id/ivNotifIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_notification"
+            android:contentDescription="@string/settings_notifications_title"
+            app:tint="@color/color_primary"
+            xmlns:app="http://schemas.android.com/apk/res-auto"/>
+
+        <!-- Title -->
+        <TextView
+            android:id="@+id/tvNotifTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivNotifIcon"
+            android:layout_alignTop="@id/ivNotifIcon"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_notifications_title"
+            style="@style/TextAppearance.FYP.SettingsTitle" />
+
+        <!-- Subtitle -->
+        <TextView
+            android:id="@+id/tvNotifSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivNotifIcon"
+            android:layout_below="@id/tvNotifTitle"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_notifications_desc"
+            style="@style/TextAppearance.FYP.SettingsSubtitle" />
+
+        <!-- Switch -->
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:checked="true"
+            android:thumbTint="@color/color_primary"
+            android:trackTint="#C5CAE9" />
+    </RelativeLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@color/color_divider" />
+
+    <!-- Row 2: Dark Mode -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/ivThemeIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_idea"
+            android:contentDescription="@string/settings_theme_title"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            app:tint="@color/color_primary"/>
+
+        <TextView
+            android:id="@+id/tvThemeTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivThemeIcon"
+            android:layout_alignTop="@id/ivThemeIcon"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_theme_title"
+            style="@style/TextAppearance.FYP.SettingsTitle" />
+
+        <TextView
+            android:id="@+id/tvThemeSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivThemeIcon"
+            android:layout_below="@id/tvThemeTitle"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_theme_desc"
+            style="@style/TextAppearance.FYP.SettingsSubtitle" />
+
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:checked="false"
+            android:thumbTint="@color/color_primary"
+            android:trackTint="#C5CAE9" />
+    </RelativeLayout>
+
+    <!-- Divider -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:background="@color/color_divider" />
+
+    <!-- Row 3: Profile Visibility -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/ivPrivacyIcon"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:src="@drawable/ic_team"
+            android:contentDescription="@string/settings_privacy_title"
+            xmlns:app="http://schemas.android.com/apk/res-auto"
+            app:tint="@color/color_primary"/>
+
+        <TextView
+            android:id="@+id/tvPrivacyTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivPrivacyIcon"
+            android:layout_alignTop="@id/ivPrivacyIcon"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_privacy_title"
+            style="@style/TextAppearance.FYP.SettingsTitle" />
+
+        <TextView
+            android:id="@+id/tvPrivacySubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/ivPrivacyIcon"
+            android:layout_below="@id/tvPrivacyTitle"
+            android:layout_marginStart="12dp"
+            android:text="@string/settings_privacy_desc"
+            style="@style/TextAppearance.FYP.SettingsSubtitle" />
+
+        <Switch
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:checked="true"
+            android:thumbTint="@color/color_primary"
+            android:trackTint="#C5CAE9" />
+    </RelativeLayout>
+
+</LinearLayout>

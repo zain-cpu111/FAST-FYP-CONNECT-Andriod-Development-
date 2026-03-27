@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Brand Colors -->
+    <color name="color_primary">#1A237E</color>
+    <color name="color_primary_dark">#0D1454</color>
+    <color name="color_primary_light">#3949AB</color>
+    <color name="color_accent">#00BCD4</color>
+    <color name="color_accent_dark">#0097A7</color>
+
+    <!-- Background Colors -->
+    <color name="color_background">#F5F6FA</color>
+    <color name="color_surface">#FFFFFF</color>
+    <color name="color_surface_variant">#EEF0FB</color>
+
+    <!-- Text Colors -->
+    <color name="color_text_primary">#1A1A2E</color>
+    <color name="color_text_secondary">#5C6280</color>
+    <color name="color_text_hint">#9E9EB8</color>
+    <color name="color_text_on_primary">#FFFFFF</color>
+    <color name="color_text_on_accent">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="color_approved">#2E7D32</color>
+    <color name="color_approved_bg">#E8F5E9</color>
+    <color name="color_pending">#E65100</color>
+    <color name="color_pending_bg">#FFF3E0</color>
+    <color name="color_revision">#1565C0</color>
+    <color name="color_revision_bg">#E3F2FD</color>
+
+    <!-- Badge / Notification -->
+    <color name="color_badge">#F44336</color>
+    <color name="color_badge_text">#FFFFFF</color>
+
+    <!-- Card / Border -->
+    <color name="color_card_stroke">#E0E4F0</color>
+    <color name="color_divider">#ECEFF1</color>
+
+    <!-- Domain Tag Colors -->
+    <color name="color_tag_ai_bg">#E8EAF6</color>
+    <color name="color_tag_ai_text">#3949AB</color>
+    <color name="color_tag_mobile_bg">#E0F7FA</color>
+    <color name="color_tag_mobile_text">#00838F</color>
+    <color name="color_tag_blockchain_bg">#F3E5F5</color>
+    <color name="color_tag_blockchain_text">#7B1FA2</color>
+    <color name="color_tag_iot_bg">#E8F5E9</color>
+    <color name="color_tag_iot_text">#2E7D32</color>
+
+    <!-- Grid Button Colors -->
+    <color name="color_grid_1">#3949AB</color>
+    <color name="color_grid_2">#00838F</color>
+    <color name="color_grid_3">#6A1B9A</color>
+    <color name="color_grid_4">#00695C</color>
+    <color name="color_grid_5_start">#1A237E</color>
+    <color name="color_grid_5_end">#00BCD4</color>
+    <color name="color_grid_6">#BF360C</color>
+
+    <!-- Chip / Skill Tag -->
+    <color name="color_chip_bg">#EEF0FB</color>
+    <color name="color_chip_stroke">#C5CAE9</color>
+    <color name="color_chip_text">#1A237E</color>
+
+    <!-- Table -->
+    <color name="color_table_header_bg">#1A237E</color>
+    <color name="color_table_header_text">#FFFFFF</color>
+    <color name="color_table_row_alt">#F5F6FA</color>
+    <color name="color_table_row_normal">#FFFFFF</color>
+
+    <!-- Gradient Header -->
+    <color name="color_gradient_start">#1A237E</color>
+    <color name="color_gradient_end">#3949AB</color>
+
+    <!-- Avatar -->
+    <color name="color_avatar_bg">#00BCD4</color>
+    <color name="color_avatar_shape">#FFFFFF</color>
+
+    <!-- Stats Box -->
+    <color name="color_stat_bg">#FFFFFF</color>
+    <color name="color_stat_value">#1A237E</color>
+    <color name="color_stat_label">#5C6280</color>
+</resources>

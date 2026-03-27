@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- L7: TableLayout with stretchColumns -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_table"
+    android:orientation="vertical">
+
+    <!-- TableLayout: stretchColumns="1" stretches "Project Title" column -->
+    <TableLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:stretchColumns="1"
+        android:shrinkColumns="1">
+
+        <!-- Header Row -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_table_header"
+            android:padding="0dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/table_header_id"
+                style="@style/TextAppearance.FYP.TableHeader" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:text="@string/table_header_project"
+                style="@style/TextAppearance.FYP.TableHeader" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/table_header_supervisor"
+                style="@style/TextAppearance.FYP.TableHeader" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/table_header_status"
+                style="@style/TextAppearance.FYP.TableHeader" />
+        </TableRow>
+
+        <!-- Data Row 1 -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/color_table_row_normal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_1_id"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:text="@string/proposal_1_title"
+                android:ellipsize="end"
+                android:maxLines="1"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_1_supervisor"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_status_approved"
+                android:text="@string/proposal_1_status"
+                android:textColor="@color/color_approved"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </TableRow>
+
+        <!-- Divider -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="1dp">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_span="4"
+                android:background="@color/color_divider" />
+        </TableRow>
+
+        <!-- Data Row 2 -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/color_table_row_alt">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_2_id"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:text="@string/proposal_2_title"
+                android:ellipsize="end"
+                android:maxLines="1"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_2_supervisor"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_status_pending"
+                android:text="@string/proposal_2_status"
+                android:textColor="@color/color_pending"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </TableRow>
+
+        <!-- Divider -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="1dp">
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_span="4"
+                android:background="@color/color_divider" />
+        </TableRow>
+
+        <!-- Data Row 3 -->
+        <TableRow
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/color_table_row_normal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_3_id"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:padding="10dp"
+                android:text="@string/proposal_3_title"
+                android:ellipsize="end"
+                android:maxLines="1"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/proposal_3_supervisor"
+                style="@style/TextAppearance.FYP.TableCell" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_status_revision"
+                android:text="@string/proposal_3_status"
+                android:textColor="@color/color_revision"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </TableRow>
+
+    </TableLayout>
+</LinearLayout>
