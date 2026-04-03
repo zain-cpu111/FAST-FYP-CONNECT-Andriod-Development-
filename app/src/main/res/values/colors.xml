@@ -77,4 +77,7 @@
     <color name="color_stat_bg">#FFFFFF</color>
     <color name="color_stat_value">#1A237E</color>
     <color name="color_stat_label">#5C6280</color>
+
+    <color name="color_white_80">#CCFFFFFF</color>
+    <color name="color_white_60">#99FFFFFF</color>
 </resources>
