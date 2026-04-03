@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/color_background">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_gradient_header"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Browse Ideas"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_text_on_primary" />
+    </LinearLayout>
+
+    <!-- Search Bar -->
+    <EditText
+        android:id="@+id/etSearchIdeas"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_margin="12dp"
+        android:hint="Search by title, skill, or supervisor..."
+        android:background="@drawable/bg_card"
+        android:paddingHorizontal="14dp"
+        android:textSize="13sp"
+        android:inputType="text"
+        android:imeOptions="actionSearch"
+        android:singleLine="true" />
+
+    <!-- Domain Filter RadioGroup -->
+    <RadioGroup
+        android:id="@+id/radioGroupDomain"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="8dp"
+        android:checkedButton="@id/radioAll">
+
+        <RadioButton
+            android:id="@+id/radioAll"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:text="All"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:background="@drawable/bg_radio_button" />
+
+        <RadioButton
+            android:id="@+id/radioAiMl"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="AI/ML"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:background="@drawable/bg_radio_button" />
+
+        <RadioButton
+            android:id="@+id/radioWebDev"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Web Dev"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:background="@drawable/bg_radio_button" />
+
+        <RadioButton
+            android:id="@+id/radioMobile"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="6dp"
+            android:text="Mobile"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="11sp"
+            android:background="@drawable/bg_radio_button" />
+
+    </RadioGroup>
+
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerIdeas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="4dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>
