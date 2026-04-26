@@ -1,19 +1,39 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
+
     <item
         android:id="@+id/nav_home"
-        android:icon="@drawable/ic_home"
-        android:title="@string/tab_home" />
+        android:title="Home"
+        android:icon="@android:drawable/ic_menu_view" />
+
     <item
         android:id="@+id/nav_ideas"
-        android:icon="@drawable/ic_idea"
-        android:title="@string/tab_ideas" />
+        android:title="Ideas"
+        android:icon="@android:drawable/ic_menu_edit" />
+
     <item
         android:id="@+id/nav_teams"
-        android:icon="@drawable/ic_team"
-        android:title="@string/tab_teams" />
+        android:title="Teams"
+        android:icon="@android:drawable/ic_menu_myplaces" />
+
     <item
         android:id="@+id/nav_proposals"
-        android:icon="@drawable/ic_proposals"
-        android:title="@string/tab_proposals" />
+        android:title="Proposal"
+        android:icon="@android:drawable/ic_menu_agenda" />
+
+    <item
+        android:id="@+id/nav_news"
+        android:title="News"
+        android:icon="@android:drawable/ic_menu_info_details" />
+
+    <item
+        android:id="@+id/nav_favourites"
+        android:title="Favourite"
+        android:icon="@android:drawable/btn_star_big_on" />
+
+    <item
+        android:id="@+id/nav_settings"
+        android:title="Settings"
+        android:icon="@android:drawable/ic_menu_manage" />
+
 </menu>

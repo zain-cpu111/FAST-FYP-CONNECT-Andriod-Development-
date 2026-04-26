@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/color_background">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="@drawable/bg_gradient_header"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="16dp">
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="My Favourites"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="@color/color_text_on_primary" />
+    </LinearLayout>
+
+    <!-- F5: Search bar -->
+    <EditText
+        android:id="@+id/etSearchFavourites"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_margin="12dp"
+        android:hint="Search saved ideas..."
+        android:background="@drawable/bg_card"
+        android:paddingHorizontal="14dp"
+        android:textSize="13sp"
+        android:inputType="text"
+        android:singleLine="true" />
+
+    <!-- F5: Sort options -->
+    <RadioGroup
+        android:id="@+id/radioSortFavourites"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp"
+        android:paddingBottom="8dp"
+        android:checkedButton="@id/radioSortDate">
+
+        <RadioButton
+            android:id="@+id/radioSortDate"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:text="By Date"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:background="@drawable/bg_radio_button" />
+
+        <RadioButton
+            android:id="@+id/radioSortDomain"
+            android:layout_width="0dp"
+            android:layout_height="34dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="By Domain"
+            android:button="@null"
+            android:gravity="center"
+            android:textSize="12sp"
+            android:background="@drawable/bg_radio_button" />
+    </RadioGroup>
+
+    <!-- Empty state -->
+    <TextView
+        android:id="@+id/tvFavEmpty"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="32dp"
+        android:text="No favourites yet.\nTap ♥ on any idea to save it."
+        android:textSize="14sp"
+        android:textColor="@color/color_text_secondary"
+        android:visibility="gone" />
+
+    <!-- RecyclerView -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerFavourites"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="4dp"
+        android:clipToPadding="false" />
+
+</LinearLayout>

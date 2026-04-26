@@ -9,7 +9,6 @@ import androidx.fragment.app.Fragment
 import com.example.fastfypconnect.R
 import com.example.fastfypconnect.models.DataSource
 
-// F4: Teams tab fragment — receives student Bundle from MainActivity
 class TeamsFragment : Fragment() {
 
     override fun onCreateView(
@@ -19,12 +18,17 @@ class TeamsFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        // F4: Read student name from Bundle passed by MainActivity
         val name  = arguments?.getString("STUDENT_NAME") ?: "Student"
         val ideas = DataSource.getIdeas()
 
         view.findViewById<TextView>(R.id.tvTeamsWelcome).text =
             "Hi $name, find a team to collaborate on your FYP!"
+
+        // Count ideas that still have open slots
         view.findViewById<TextView>(R.id.tvOpenTeamsCount).text =
             ideas.count { it.status == "Open" && it.filledSlots < it.teamSize }.toString()
     }
 }
+

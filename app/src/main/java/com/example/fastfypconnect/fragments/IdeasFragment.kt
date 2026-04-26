@@ -9,24 +9,29 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.EditText
 import android.widget.RadioGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.fastfypconnect.R
 import com.example.fastfypconnect.activities.IdeaDetailActivity
 import com.example.fastfypconnect.adapters.IdeasAdapter
+import com.example.fastfypconnect.database.FavouriteDao
 import com.example.fastfypconnect.models.DataSource
+import com.example.fastfypconnect.models.FavouriteIdea
 import com.example.fastfypconnect.models.FypIdea
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-// F3: RecyclerView list of FYP ideas
-// F5: Live search + domain RadioGroup filter
-// F2: On click, passes FypIdea Parcelable to IdeaDetailActivity
 class IdeasFragment : Fragment() {
 
-    private lateinit var adapter: IdeasAdapter
-    private var allIdeas: List<FypIdea> = listOf()
-    private var currentDomain = "All"
-    private var currentQuery  = ""
+    private lateinit var adapter:  IdeasAdapter
+    private lateinit var favDao:   FavouriteDao
+    private var allIdeas:          List<FypIdea> = listOf()
+    private var currentDomain    = "All"
+    private var currentQuery     = ""
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -36,33 +41,59 @@ class IdeasFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        favDao   = FavouriteDao(requireContext())
         allIdeas = DataSource.getIdeas()
 
-        // F3: Set up RecyclerView with custom Adapter
         val recyclerView = view.findViewById<RecyclerView>(R.id.recyclerIdeas)
         recyclerView.layoutManager = LinearLayoutManager(requireContext())
 
-        // F2: Parcelable FypIdea passed to IdeaDetailActivity via Intent Extra
-        adapter = IdeasAdapter(allIdeas) { idea ->
-            val intent = Intent(requireContext(), IdeaDetailActivity::class.java).apply {
-                putExtra("IDEA_OBJECT", idea)   // FypIdea is Parcelable
+        adapter = IdeasAdapter(
+            ideas            = allIdeas,
+            onItemClick      = { idea ->
+                val intent = Intent(requireContext(), IdeaDetailActivity::class.java).apply {
+                    putExtra("IDEA_OBJECT", idea)
+                }
+                startActivity(intent)
+            },
+            onFavouriteClick = { idea ->
+                // F3: INSERT into SQLite on background thread
+                viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) {
+                    val alreadySaved = favDao.isFavourite(idea.id)
+                    if (alreadySaved) {
+                        // F3: DELETE if already saved
+                        val favId = favDao.getFavIdByIdeaId(idea.id)
+                        favDao.deleteFavourite(favId)
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(requireContext(), "Removed from favourites", Toast.LENGTH_SHORT).show()
+                        }
+                    } else {
+                        // F3: INSERT new favourite
+                        val fav = FavouriteIdea(
+                            ideaId     = idea.id,
+                            title      = idea.title,
+                            domain     = idea.domain,
+                            supervisor = idea.supervisor,
+                            slots      = "${idea.filledSlots}/${idea.teamSize}",
+                            status     = idea.status
+                        )
+                        favDao.insertFavourite(fav)
+                        withContext(Dispatchers.Main) {
+                            Toast.makeText(requireContext(), "\"${idea.title}\" saved to favourites!", Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                }
             }
-            startActivity(intent)
-        }
+        )
         recyclerView.adapter = adapter
 
-        // F5: Live search — TextWatcher fires on every character typed
+        // F5: Live search
         view.findViewById<EditText>(R.id.etSearchIdeas)
             .addTextChangedListener(object : TextWatcher {
-                override fun afterTextChanged(s: Editable?) {
-                    currentQuery = s.toString()
-                    applyFilters()
-                }
+                override fun afterTextChanged(s: Editable?) { currentQuery = s.toString(); applyFilters() }
                 override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
                 override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             })
 
-        // F5: Domain RadioGroup filter (L9 from Assignment 1 — now functional)
         view.findViewById<RadioGroup>(R.id.radioGroupDomain)
             .setOnCheckedChangeListener { _, checkedId ->
                 currentDomain = when (checkedId) {
@@ -76,7 +107,6 @@ class IdeasFragment : Fragment() {
             }
     }
 
-    // F5: Combined domain + search filter applied to the RecyclerView adapter
     private fun applyFilters() {
         val filtered = allIdeas.filter { idea ->
             val matchesDomain = currentDomain == "All" || idea.domain == currentDomain
